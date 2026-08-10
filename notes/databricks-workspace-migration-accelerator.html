@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical design for safely migrating Databricks notebooks and jobs at scale using inventory, dry runs, validation, dependency detection, overwrite protection, logging and rollback."><meta name="theme-color" content="#0a0c0f">
+<title>Building a Metadata-Driven Databricks Workspace Migration Accelerator — Bits of Pravin</title><link rel="canonical" href="https://bitsofpravin.com/notes/databricks-workspace-migration-accelerator.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css">
+<meta property="og:title" content="Building a Metadata-Driven Databricks Workspace Migration Accelerator — Bits of Pravin"><meta property="og:description" content="A practical design for safely migrating Databricks notebooks and jobs at scale using inventory, dry runs, validation, dependency detection, overwrite protection, logging and rollback.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://bitsofpravin.com/notes/databricks-workspace-migration-accelerator.html">
+<meta property="og:site_name" content="Bits of Pravin"><meta name="twitter:card" content="summary">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell nav-wrap">
+<a class="brand" href="/"><span class="brand-mark">bp</span><span>bits of pravin</span></a>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+<a href="/notes/" aria-current="page">Notes</a><a href="/projects.html">Projects</a>
+<a href="/about.html">About</a>
+<a class="nav-cta" href="https://github.com/bitsofpravin" target="_blank" rel="noreferrer">GitHub ↗</a>
+</nav></div></header>
+<main id="main"><article>
+<header class="article-header shell">
+<div class="article-kicker"><span class="tag">Databricks</span><span class="meta">Platform Engineering</span></div>
+<h1>Building a metadata-driven Databricks workspace migration accelerator</h1>
+<p class="article-dek">Copying a notebook is an API call. Migrating hundreds of notebooks and jobs safely is a control problem.</p>
+<div class="article-meta"><span>Pravin</span><span>10 Aug 2026</span><span>~8 min read</span></div>
+</header><div class="divider"></div>
+
+<div class="article-body reading">
+<p>The first version of almost every workspace migration script looks deceptively simple: export an object from the source, import it into the destination, repeat.</p>
+<p>That works until the migration becomes real. Then the questions change. What if the destination path is wrong? What if something already exists there? What if the notebook still depends on mounts, DBFS paths, secrets or workspace-specific tables? How do you prove what moved? How do you roll back a bad batch?</p>
+
+<div class="callout"><p><strong>The useful mental model:</strong> migration is not a copy operation. It is a controlled state transition with evidence.</p></div>
+
+<h2>Start with inventory, not execution</h2>
+<p>A migration tool should know what it is about to move before it moves anything. That means creating an inventory that becomes the control plane for the migration.</p>
+<p>At minimum, each object should carry source identity, intended destination, object type, owner or domain, migration decision, complexity flags and current migration state.</p>
+
+<div class="table-wrap"><table class="article-table">
+<thead><tr><th>Field</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Source path</td><td>Defines the exact object being migrated.</td></tr>
+<tr><td>Target path</td><td>Makes destination ownership explicit before execution.</td></tr>
+<tr><td>Object type</td><td>Notebook and job migrations require different handling.</td></tr>
+<tr><td>Migration flag</td><td>Prevents “everything in the workspace” becoming the default scope.</td></tr>
+<tr><td>Complexity flags</td><td>Identifies risky references before the object reaches the target.</td></tr>
+<tr><td>Status</td><td>Supports repeatability, retries and audit history.</td></tr>
+</tbody></table></div>
+
+<h2>Dry run should be a first-class mode</h2>
+<p>“Dry run” should not mean printing what the script thinks it might do. It should execute every safe validation step and stop immediately before mutation.</p>
+<p>A useful dry run answers questions such as:</p>
+<ul>
+<li>Does the source object still exist?</li>
+<li>Is the destination path valid?</li>
+<li>Would the operation overwrite anything?</li>
+<li>Can required permissions be satisfied?</li>
+<li>Does the object contain known risky patterns?</li>
+<li>Are dependent objects included in the same migration wave?</li>
+</ul>
+<p>The output should be a report, not console noise. If a team cannot review and sign off the dry-run result, the feature is mostly cosmetic.</p>
+
+<h2>Separate safe automation from manual review</h2>
+<p>Trying to make every notebook automatically portable is usually the wrong optimisation. Some references are deterministic and safe to transform. Others are context-dependent.</p>
+<p>For example, a known two-part table name may be safely expanded to a three-part Unity Catalog reference when the target catalog mapping is unambiguous. A hard-coded mount path or secret scope usually needs more context.</p>
+
+<div class="flow">inventory
+   ↓
+static analysis
+   ↓
+┌──────────────────────┬────────────────────────┐
+│ safe transformation  │ manual review required │
+└──────────────────────┴────────────────────────┘
+   ↓
+dry run
+   ↓
+approved batch
+   ↓
+migration
+   ↓
+validation + evidence</div>
+
+<p>This classification is more useful than pretending an accelerator can remove all migration judgement. Good automation removes predictable work and makes unpredictable work visible.</p>
+
+<h2>Overwrite protection is not optional</h2>
+<p>A bulk migration utility that silently replaces target objects is dangerous. The safer default is to fail when a destination object already exists unless overwrite was explicitly approved.</p>
+<p>Even when overwrite is allowed, preserve the previous target state first. A migration tool should assume that rollback will eventually be needed, because at scale it probably will.</p>
+
+<h2>Jobs need dependency awareness</h2>
+<p>Jobs are not just another object type. They contain references to notebooks, compute, parameters, libraries, identities, schedules and sometimes environment-specific configuration.</p>
+<p>That means migration order matters. If a job points to a notebook, the notebook should exist in the target before the job becomes active. A simple dependency graph is enough to prevent many avoidable failures.</p>
+
+<div class="flow">notebooks / code
+      ↓
+libraries & configuration
+      ↓
+job definitions
+      ↓
+permissions
+      ↓
+validation
+      ↓
+enable schedule</div>
+
+<h2>Evidence is part of the product</h2>
+<p>When a migration spans hundreds of objects, memory and chat messages are not a control system. Every run should generate durable evidence.</p>
+<p>The report should make it easy to answer:</p>
+<ul>
+<li>What was attempted?</li><li>What succeeded?</li><li>What failed and why?</li>
+<li>Which objects need manual review?</li><li>What source and destination paths were used?</li>
+<li>When did the operation happen?</li><li>Which run or batch produced the result?</li>
+</ul>
+<p>Logs are for debugging. Reports are for operating the migration. You normally need both.</p>
+
+<h2>The migration engine should be idempotent</h2>
+<p>A failed batch should be safely rerunnable. That requires deterministic inputs, explicit state, and clear rules for existing target objects.</p>
+<p>If retrying a run can create duplicate content or produce a different target layout, the migration mechanism is fragile.</p>
+
+<h2>A simple architecture</h2>
+<div class="flow">inventory / metadata
+        ↓
+validation engine
+        ↓
+complexity classifier
+        ↓
+dry-run report
+        ↓
+approved migration batch
+        ↓
+export → backup → import
+        ↓
+post-migration validation
+        ↓
+audit report + rollback metadata</div>
+<p>The actual export/import calls are a small part of this architecture. Most of the engineering value sits around them.</p>
+
+<h2>What I would measure</h2>
+<p>Once the tool works, measure more than migration speed. Useful metrics include automation coverage, manual-review rate, first-pass success rate, validation failure rate, retry rate and rollback count.</p>
+<p>Those metrics reveal whether the accelerator is genuinely reducing migration risk or simply moving objects faster.</p>
+
+<div class="callout"><p><strong>The uncomfortable truth:</strong> a fast migration script without controls is just a faster way to create inconsistent target environments.</p></div>
+
+<h2>Where this goes next</h2>
+<p>The natural next step is to treat the migration accelerator as a small product rather than a notebook someone knows how to run: versioned configuration, reusable policy rules, structured reports, a clear rollback model and eventually a lightweight interface around the workflow.</p>
+<p>The interesting part is not the API calls. It is turning a one-off engineering script into a capability another team can use safely without knowing how it was built.</p>
+
+<div class="article-end"><p>I’m documenting more patterns around data-platform migrations, architecture and platform automation here as I encounter them.</p>
+<a class="text-link" href="/notes/">← Back to all notes</a></div>
+</div></article></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<p>© <span id="year"></span> Bits of Pravin.</p><p>Built in public. Hosted on GitHub Pages.</p>
+</div></footer><script src="/assets/script.js"></script></body></html>
