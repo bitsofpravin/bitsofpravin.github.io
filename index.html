@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practical notes on data platforms, cloud architecture, Databricks, Azure, AI, engineering trade-offs and tools built from real problems."><meta name="theme-color" content="#0a0c0f">
+<title>Bits of Pravin — Data, Cloud & AI</title><link rel="canonical" href="https://bitsofpravin.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css">
+<meta property="og:title" content="Bits of Pravin — Data, Cloud & AI"><meta property="og:description" content="Practical notes on data platforms, cloud architecture, Databricks, Azure, AI, engineering trade-offs and tools built from real problems.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bitsofpravin.com/">
+<meta property="og:site_name" content="Bits of Pravin"><meta name="twitter:card" content="summary">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell nav-wrap">
+<a class="brand" href="/"><span class="brand-mark">bp</span><span>bits of pravin</span></a>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+<a href="/notes/">Notes</a><a href="/projects.html">Projects</a>
+<a href="/about.html">About</a>
+<a class="nav-cta" href="https://github.com/bitsofpravin" target="_blank" rel="noreferrer">GitHub ↗</a>
+</nav></div></header>
+<main id="main">
+<section class="hero shell"><div class="hero-copy">
+<p class="eyebrow">DATA · CLOUD · AI · ENGINEERING IN THE REAL WORLD</p>
+<h1>Build systems.<br><span>Keep the lessons.</span></h1>
+<p>I’m Pravin. I write about data platforms, architecture decisions, migrations, automation, security, cost and the parts of engineering that become obvious only after something hits production.</p>
+<div class="hero-actions"><a class="button primary" href="/notes/">Read the notes</a><a class="button secondary" href="/projects.html">See what I’m building</a></div>
+<div class="hero-proof"><span>Databricks</span><span>Azure</span><span>Microsoft Fabric</span><span>Platform Engineering</span><span>FinOps</span></div>
+</div>
+<aside class="console" aria-label="Bits of Pravin terminal">
+<div class="console-top"><div class="dots"><span></span><span></span><span></span></div><span>~/bitsofpravin</span></div>
+<div class="console-body">
+<p><span class="prompt">$</span> whoami</p><p class="output">Pravin — platform & data engineer</p>
+<p><span class="prompt">$</span> currently_thinking_about</p><p class="output">migration_automation<br>platform_security<br>cloud_cost<br>ai_for_engineering</p>
+<p><span class="prompt">$</span> publishing_rule</p><p class="output">useful &gt; impressive</p>
+<p><span class="prompt">$</span> method</p><p class="output">build → break → understand → write<span class="cursor">_</span></p>
+</div></aside></section>
+
+<section class="signal"><div class="shell signal-grid">
+<div class="signal-item"><span class="signal-num">01</span><span>Practical over theoretical</span></div>
+<div class="signal-item"><span class="signal-num">02</span><span>Trade-offs over absolutes</span></div>
+<div class="signal-item"><span class="signal-num">03</span><span>Reusable patterns over heroics</span></div>
+</div></section>
+
+<section class="section shell">
+<div class="section-heading"><div><p class="eyebrow">LATEST NOTES</p><h2>Things worth writing down</h2></div>
+<p>The goal is not to publish every week. The goal is to publish when something is useful enough that I would want to find it again six months later.</p></div>
+<div class="note-grid">
+<a class="note-card featured" href="/notes/databricks-workspace-migration-accelerator.html">
+<div class="card-row"><span class="tag">Databricks</span><span class="meta">8 min read</span></div>
+<h3>Building a metadata-driven Databricks workspace migration accelerator</h3>
+<p>Moving notebooks is easy. Migrating safely at scale is not. A practical design for inventory, dry runs, dependency checks, overwrite protection, auditability and rollback.</p><span class="card-link">Read article →</span></a>
+<article class="note-card"><div class="card-row"><span class="tag">Architecture</span><span class="meta">Drafting</span></div>
+<h3>Synapse vs Databricks: the decision is bigger than compute</h3>
+<p>A decision framework covering concurrency, operating model, governance, tuning overhead, cost behaviour and migration effort.</p><span class="card-link">Coming next</span></article>
+<article class="note-card"><div class="card-row"><span class="tag">FinOps</span><span class="meta">Backlog</span></div>
+<h3>Where Databricks cost quietly leaks</h3>
+<p>Idle compute, warehouse sizing and overlapping workloads — and what to measure before turning “cost optimization” into a slogan.</p><span class="card-link">In the backlog</span></article>
+</div></section>
+
+<section class="section section-alt"><div class="shell">
+<div class="section-heading"><div><p class="eyebrow">BUILDING IN PUBLIC</p><h2>Small tools for repetitive problems</h2></div>
+<p>I’d rather automate a boring engineering task once than explain the same manual runbook ten times.</p></div>
+<div class="project-grid">
+<a class="project-card" href="https://github.com/bitsofpravin/databricks-toolbox" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-num">01</span><span class="status"></span></div><h3>databricks-toolbox</h3><p>Utilities, experiments and reusable building blocks for Databricks platform engineering.</p><span class="card-link">View on GitHub ↗</span></a>
+<a class="project-card" href="https://github.com/bitsofpravin/syn-dbx-migration" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-num">02</span><span class="status"></span></div><h3>syn-dbx-migration</h3><p>Experiments and tooling around Synapse-to-Databricks migration patterns.</p><span class="card-link">View on GitHub ↗</span></a>
+<div class="project-card muted-card"><div class="project-top"><span class="project-num">03</span><span class="status muted"></span></div><h3>The next useful thing</h3><p>No filler project. This card gets replaced when a real problem earns a reusable tool.</p><span class="card-link">Work in progress</span></div>
+</div></div></section>
+
+<section class="section shell about-grid"><div><p class="eyebrow">ABOUT THE SITE</p><h2>Not a résumé.<br><span>A working notebook.</span></h2></div>
+<div class="about-copy"><p class="lead">Bits of Pravin is where I keep ideas that survive contact with real systems.</p>
+<p>Most technical content shows the final answer. I’m more interested in what happened before the answer: constraints, bad assumptions, operational risk, failed approaches, and the trade-offs that shaped the design.</p>
+<p>That makes this site deliberately narrow: data platforms, cloud engineering, automation, AI experiments and the occasional lesson that does not fit neatly into a diagram.</p>
+<a class="text-link" href="/about.html">More about me and the site →</a></div></section>
+
+<section class="cta"><div class="shell cta-inner"><div><p class="eyebrow">BITS OF PRAVIN</p><h2>Build something.<br>Learn something.<br><span>Write it down.</span></h2></div>
+<a class="button primary" href="/notes/">Browse notes</a></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner">
+<p>© <span id="year"></span> Bits of Pravin.</p><p>Built in public. Hosted on GitHub Pages.</p>
+</div></footer><script src="/assets/script.js"></script></body></html>
