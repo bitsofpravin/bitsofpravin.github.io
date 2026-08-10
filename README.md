@@ -1,66 +1,53 @@
-# bitsofpravin.com
+# bitsofpravin.com — V2
 
-Source for **https://bitsofpravin.com**.
+Static website for https://bitsofpravin.com, hosted on GitHub Pages.
 
-## V1 stack
+## V2 includes
 
-Plain HTML + CSS + a tiny amount of JavaScript.
+- Reworked homepage and positioning
+- Proper Notes index
+- First full article
+- Dedicated Projects page
+- Dedicated About page
+- Responsive/mobile navigation
+- Favicon
+- SEO metadata
+- robots.txt and sitemap.xml
+- Custom 404 page
+- CNAME preserved for bitsofpravin.com
+- .nojekyll for simple GitHub Pages hosting
 
-Why:
-- zero framework dependencies
-- extremely fast
-- easy to understand and edit
-- ideal for Azure Static Web Apps
-- we can add Astro/Next or a CMS later if the site actually needs it
+## Deploy safely
 
-## Files
+1. In your `bitsofpravin.github.io` repository, create a backup branch or tag for V1.
+2. Replace the current website files with the contents of this ZIP.
+3. Commit/push to `main`.
+4. GitHub Pages will redeploy automatically.
+5. Do NOT change GoDaddy DNS.
+6. Keep the included `CNAME` file. It must contain only `bitsofpravin.com`.
 
-- `index.html` — homepage
-- `styles.css` — site design
-- `script.js` — mobile menu + current year
-- `staticwebapp.config.json` — Azure Static Web Apps routing/security headers
+## Structure
 
-## Run locally
+/
+├── index.html
+├── about.html
+├── projects.html
+├── 404.html
+├── CNAME
+├── .nojekyll
+├── robots.txt
+├── sitemap.xml
+├── assets/
+│   ├── favicon.svg
+│   ├── styles.css
+│   └── script.js
+└── notes/
+    ├── index.html
+    └── databricks-workspace-migration-accelerator.html
 
-You can simply open `index.html` in a browser.
+## Next improvements
 
-Or, if Python is installed:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit:
-
-```text
-http://localhost:8000
-```
-
-## Suggested GitHub repository name
-
-`bitsofpravin-site`
-
-## Azure Static Web Apps settings
-
-When creating the Static Web App:
-
-- Source: GitHub
-- Branch: `main`
-- Build preset: Custom
-- App location: `./`
-- API location: leave empty
-- Output location: `./`
-- Plan: Free
-
-Because this V1 is plain static files, there is no application build command required.
-
-## Domain cutover
-
-Do NOT change the GoDaddy DNS until the Azure-generated URL is working correctly.
-
-Then add:
-- `www.bitsofpravin.com` as a custom domain in Azure Static Web Apps
-- the DNS record Azure tells you to create in GoDaddy
-- optionally configure the apex/root `bitsofpravin.com` after `www` is validated
-
-Azure will provision SSL/TLS for the custom domain.
+- Add your LinkedIn URL once you want it public on the site
+- Add an Open Graph/social sharing image
+- Register sitemap in Google Search Console
+- Add more notes before introducing a CMS or JavaScript framework

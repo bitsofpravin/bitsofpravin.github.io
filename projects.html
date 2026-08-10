@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Projects and engineering tools by Pravin across Databricks, data platforms and cloud migration."><meta name="theme-color" content="#0a0c0f">
+<title>Projects — Bits of Pravin</title><link rel="canonical" href="https://bitsofpravin.com/projects.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css">
+<meta property="og:title" content="Projects — Bits of Pravin"><meta property="og:description" content="Projects and engineering tools by Pravin across Databricks, data platforms and cloud migration.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://bitsofpravin.com/projects.html">
+<meta property="og:site_name" content="Bits of Pravin"><meta name="twitter:card" content="summary">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell nav-wrap">
+<a class="brand" href="/"><span class="brand-mark">bp</span><span>bits of pravin</span></a>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+<a href="/notes/">Notes</a><a href="/projects.html" aria-current="page">Projects</a>
+<a href="/about.html">About</a>
+<a class="nav-cta" href="https://github.com/bitsofpravin" target="_blank" rel="noreferrer">GitHub ↗</a>
+</nav></div></header>
+<main id="main">
+<section class="page-hero shell"><p class="eyebrow">PROJECTS</p>
+<h1>Automate the boring parts.<br><span>Keep the judgement human.</span></h1>
+<p class="intro">Small tools, experiments and reusable patterns from platform engineering and migration work.</p></section>
+
+<section class="section shell"><div class="project-grid">
+<a class="project-card" href="https://github.com/bitsofpravin/databricks-toolbox" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-num">01</span><span class="status"></span></div><h3>databricks-toolbox</h3><p>Utilities, experiments and reusable building blocks for Databricks platform engineering.</p><span class="card-link">Open repository ↗</span></a>
+<a class="project-card" href="https://github.com/bitsofpravin/syn-dbx-migration" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-num">02</span><span class="status"></span></div><h3>syn-dbx-migration</h3><p>Patterns and tooling around Synapse-to-Databricks migration.</p><span class="card-link">Open repository ↗</span></a>
+<div class="project-card muted-card"><div class="project-top"><span class="project-num">03</span><span class="status muted"></span></div><h3>Migration accelerator</h3><p>Productising metadata-driven notebook and job migration with validation, evidence and rollback.</p><span class="card-link">Evolving</span></div>
+</div>
+
+<div class="section-heading" style="margin-top:90px"><div><p class="eyebrow">HOW I THINK ABOUT TOOLS</p><h2>Useful constraints</h2></div>
+<p>Automation is valuable when it reduces repeated judgement, not when it hides risk.</p></div>
+<div class="topic-grid">
+<div class="topic-card"><h3>Safe by default</h3><p>Dry runs, validation and overwrite protection should exist before bulk execution.</p></div>
+<div class="topic-card"><h3>Evidence over confidence</h3><p>Every operation should leave enough structured evidence to explain what happened later.</p></div>
+<div class="topic-card"><h3>Idempotent where possible</h3><p>Retries should be boring. If re-running a failed batch is scary, the control model is weak.</p></div>
+<div class="topic-card"><h3>Escalate ambiguity</h3><p>Automation should classify uncertain cases for review instead of guessing aggressively.</p></div>
+</div></section></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<p>© <span id="year"></span> Bits of Pravin.</p><p>Built in public. Hosted on GitHub Pages.</p>
+</div></footer><script src="/assets/script.js"></script></body></html>
